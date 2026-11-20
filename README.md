@@ -20,7 +20,7 @@
 - Result Type: `@praha/byethrow` + `@praha/byethrow-oxlint` + `@praha/byethrow-testing`
 - Components:
   - Focus on minimal & development speed: daisyui
-  - Focus on accessibility & originality: Ark UI
+  - Focus on accessibility & originality: [Vercel UI SDK](https://ui-sdk.dev/docs/solid) (beta)
 - Form: `@formisch/solid`
 - Database:
   - Turso: `kysely` + `@libsql/kysely-libsql` + `atlasgo`
