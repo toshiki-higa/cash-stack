@@ -28,6 +28,7 @@
     "valibot": "catalog:app"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "catalog:infra",
     "@cloudflare/vitest-plugin": "catalog:testing",
     "@cloudflare/workers-types": "catalog:types",
     "@dotenvx/dotenvx": "catalog:tooling",
