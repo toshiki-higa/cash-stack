@@ -9,6 +9,7 @@ allowBuilds: # Permit only required native/runtime builds
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - semver@6.3.1 # Transitive dependency of Babel used by the Solid tooling
+  - tsrs@7.1.0-beta.tsrs2 # Vite+ migration: https://github.com/oxc-project/tsrs/issues/945
 
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
@@ -42,8 +43,8 @@ catalogs:
     "@tanstack/eslint-plugin-router": 1.162.0
     eslint-plugin-solid: 0.20.0
     fallow: 3.43.2
-    oxfmt: 0.78.0
-    oxlint: 1.93.0
+    oxfmt: 0.79.0
+    oxlint: 1.94.0
     secretlint: 14.0.1
     ultracite: 8.3.0
   testing:
@@ -57,9 +58,9 @@ catalogs:
     portless: 0.18.1
     tailwindcss: 4.3.5
     typescript: 7.0.2
-    vite: 8.3.7
+    vite: 8.3.8
     vite-bundle-visualizer: 1.2.1
-    vite-plus: &vite-plus 1.6.0
+    vite-plus: &vite-plus 1.7.0
   types:
     "@cloudflare/workers-types": 5.20261119.1
     "@types/node": 26.6.6
@@ -68,7 +69,7 @@ packages: []
 
 overrides:
   "@tanstack/query-core": 5.107.1
-  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8000
 
 packageExtensions:
   "@voidzero-dev/vite-plus-core@*":
@@ -79,7 +80,6 @@ peerDependencyRules:
   allowedVersions:
     solid-js: 2.0.1 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
     typescript: 7.0.2 # ESLint plugins work with the configured TypeScript prerelease
-    vite: 1.6.0 # Vite+ core exposes Vite 8 under its own package version
 
 patchedDependencies:
   # Restore the export Solid Start RC.11 imports: https://github.com/TanStack/router/issues/8964
