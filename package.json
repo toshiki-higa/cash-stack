@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "prepare": "vp config --hooks-dir .vite-hooks --no-agent",
-    "dev": "dotenvx run -f .env.development -- portless app alchemy dev",
+    "dev": "dotenvx run -f .env.development -- portless run alchemy dev",
     "build": "vp build",
     "preview": "vp preview",
     "deploy": "dotenvx run -f .env.production -- alchemy deploy --stage production --yes",
@@ -34,7 +34,6 @@
     "@dotenvx/dotenvx": "catalog:tooling",
     "@effect/platform-node": "catalog:infra",
     "@ls-lint/ls-lint": "catalog:lint",
-    "@secretlint/secretlint-rule-preset-recommend": "catalog:lint",
     "@shadcn/lint": "catalog:lint",
     "@solidjs/vite-plugin": "catalog:tooling",
     "@tailwindcss/vite": "catalog:tooling",
