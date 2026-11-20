@@ -13,7 +13,7 @@
     "destroy:staging": "dotenvx run -f .env.staging -- alchemy destroy --stage staging",
     "check": "vp lint --format=agent && vp fmt --check",
     "check:fix": "vp lint --fix --format=agent && vp fmt",
-    "test": "vp test",
+    "test": "vitest run",
     "analyze:bundle": "vite-bundle-visualizer --sourcemap --template raw-data --output .tmp/bundle.json --open false"
   },
   "dependencies": {
@@ -28,7 +28,7 @@
     "valibot": "catalog:app"
   },
   "devDependencies": {
-    "@cloudflare/vitest-pool-workers": "catalog:testing",
+    "@cloudflare/vitest-plugin": "catalog:testing",
     "@cloudflare/workers-types": "catalog:types",
     "@dotenvx/dotenvx": "catalog:tooling",
     "@effect/platform-node": "catalog:infra",
@@ -45,6 +45,8 @@
     "effect": "catalog:infra",
     "eslint-plugin-solid": "catalog:lint",
     "fallow": "catalog:lint",
+    "oxfmt": "catalog:lint",
+    "oxlint": "catalog:lint",
     "portless": "catalog:tooling",
     "secretlint": "catalog:lint",
     "tailwindcss": "catalog:tooling",
@@ -53,6 +55,6 @@
     "vite": "catalog:tooling",
     "vite-bundle-visualizer": "catalog:tooling",
     "vite-plus": "catalog:tooling",
-    "vitest": "catalog:tooling"
+    "vitest": "catalog:testing"
   }
 }

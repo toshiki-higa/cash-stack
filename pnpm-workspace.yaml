@@ -37,15 +37,18 @@ catalogs:
   lint:
     "@ls-lint/ls-lint": 2.3.1
     "@secretlint/secretlint-rule-preset-recommend": 13.0.6
-    "@shadcn/lint": 0.2.0
-    "@tanstack/eslint-plugin-query": 5.103.2
+    "@shadcn/lint": 0.2.5
+    "@tanstack/eslint-plugin-query": 5.108.0
     "@tanstack/eslint-plugin-router": 1.162.0
-    eslint-plugin-solid: 0.18.0
+    eslint-plugin-solid: 0.20.0
     fallow: 3.28.0
+    oxfmt: 0.78.0
+    oxlint: 1.93.0
     secretlint: 13.0.6
-    ultracite: 7.12.0
+    ultracite: 8.3.0
   testing:
-    "@cloudflare/vitest-pool-workers": 0.22.0
+    "@cloudflare/vitest-plugin": 1.8.5
+    vitest: 5.1.1
   tooling:
     "@dotenvx/dotenvx": 2.30.0
     "@solidjs/vite-plugin": 3.0.1
@@ -54,21 +57,18 @@ catalogs:
     portless: 0.15.6
     tailwindcss: 4.3.5
     typescript: 7.0.2
-    vite: 8.3.0
+    vite: 8.3.7
     vite-bundle-visualizer: 1.2.1
-    vite-plus: &vite-plus 0.3.3
-    vitest: 4.1.11
+    vite-plus: &vite-plus 1.6.0
   types:
-    "@cloudflare/workers-types": 5.20260925.1
-    "@types/node": 26.6.2
+    "@cloudflare/workers-types": 5.20261119.1
+    "@types/node": 26.6.6
 
 packages: []
 
 overrides:
   "@tanstack/query-core": 5.107.1
-  vite: npm:@voidzero-dev/vite-plus-core@0.3.3
-  vite-plugin-solid: 3.0.0-next.27
-  vitest: 4.1.11
+  vite: npm:@voidzero-dev/vite-plus-core@1.6.0
 
 packageExtensions:
   "@voidzero-dev/vite-plus-core@*":
@@ -79,7 +79,7 @@ peerDependencyRules:
   allowedVersions:
     solid-js: 2.0.1 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
     typescript: 7.0.2 # ESLint plugins work with the configured TypeScript prerelease
-    vite: "*" # Vite+ core exposes Vite 8 under its own package version
+    vite: 1.6.0 # Vite+ core exposes Vite 8 under its own package version
 
 patchedDependencies:
   # Restore the export Solid Start RC.11 imports: https://github.com/TanStack/router/issues/8964

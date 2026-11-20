@@ -18,6 +18,7 @@ const homeQueryOptions = queryOptions({
     if (!testUserResponse.ok) {
       throw new Error("API request failed");
     }
+
     if (!environmentResponse.ok) {
       throw new Error("Environment status request failed");
     }

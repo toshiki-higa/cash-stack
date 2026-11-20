@@ -1,5 +1,3 @@
-import assert from "node:assert/strict";
-
 import router from "@tanstack/eslint-plugin-router";
 import solidV2 from "eslint-plugin-solid/configs/v2";
 import ultraciteFmt from "ultracite/oxfmt";
@@ -8,12 +6,7 @@ import core from "ultracite/oxlint/core";
 import shadcn from "ultracite/oxlint/shadcn";
 import tanstack from "ultracite/oxlint/tanstack";
 import vitest from "ultracite/oxlint/vitest";
-import { defineConfig, lazyPlugins, runnerImport } from "vite-plus";
-
-import type * as alchemy from "./alchemy.run.ts";
-
-// Narrow the type before configuring
-assert.ok(core.ignorePatterns, "Ultracite core must provide ignorePatterns");
+import { defineConfig, lazyPlugins } from "vite-plus";
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -34,8 +27,10 @@ export default defineConfig({
     lazyPlugins(async () => {
       const { tanstackStart } =
         await import("@tanstack/solid-start/plugin/vite");
+
       const { default: solid } = await import("@solidjs/vite-plugin");
       const { default: tailwindcss } = await import("@tailwindcss/vite");
+
       return [
         tanstackStart({
           importProtection: {
@@ -55,46 +50,6 @@ export default defineConfig({
     rolldownOptions: {
       external: ["cloudflare:workers"],
     },
-  },
-  test: {
-    environment: "node",
-    projects: [
-      {
-        test: {
-          name: "node",
-          environment: "node",
-          include: ["src/**/*.test.ts", "server/**/*.test.ts"],
-          exclude: ["**/*.cf.test.ts"],
-        },
-      },
-      {
-        plugins: [
-          lazyPlugins(async () => {
-            const { cloudflareTest } =
-              await import("@cloudflare/vitest-pool-workers");
-            // Workaround: Keep these imports out of the config bundle.
-            const {
-              module: { cloudflareConfig },
-            } = await runnerImport<typeof alchemy>("./alchemy.run.ts");
-
-            return [
-              cloudflareTest({
-                miniflare: {
-                  compatibilityDate: cloudflareConfig.compatibilityDate,
-                  compatibilityFlags: cloudflareConfig.compatibilityFlags,
-                },
-              }),
-            ];
-          }),
-        ],
-        test: {
-          name: "cloudflare",
-          include: ["server/**/*.cf.test.ts"],
-        },
-      },
-    ],
-    reporters: ["agent"],
-    silent: "passed-only",
   },
   lint: {
     extends: [core, vitest, tanstack, antiSlop, shadcn],
@@ -166,7 +121,10 @@ export default defineConfig({
   },
   fmt: ultraciteFmt,
   staged: {
-    "*.{js,ts,tsx}": ["vp lint --fix --format=agent", "vp test related"],
+    "*.{js,ts,tsx}": [
+      "vp lint --fix --format=agent",
+      "vitest related --run --passWithNoTests",
+    ],
     "*": [
       "vp fmt --no-error-on-unmatched-pattern",
       "secretlint --no-glob",

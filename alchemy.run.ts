@@ -3,11 +3,7 @@ import * as Cloudflare from "alchemy/Cloudflare";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 
-export const cloudflareConfig = {
-  workerName: "tanstack-cloudflare-starter",
-  compatibilityDate: "2026-08-04",
-  compatibilityFlags: ["nodejs_compat"],
-};
+import { cloudflareConfig } from "./cloudflare.config.ts";
 
 export class Website extends Cloudflare.Website.Vite<Website>()(
   "Website",
@@ -44,6 +40,7 @@ export default Alchemy.Stack(
   },
   Effect.gen(function* createStack() {
     const website = yield* Website;
+
     return { websiteUrl: website.url.as<string>() };
   })
 );
