@@ -1,0 +1,17 @@
+diff --git a/package.json b/package.json
+index 39b2c6d290f0036e151a08fab6c1e294d86eea2a..0d2b29061975b541e23e3d84ac1992a67a53cb78 100644
+--- a/package.json
++++ b/package.json
+@@ -60,6 +60,12 @@
+         "default": "./dist/esm/request-response.js"
+       }
+     },
++    "./request-scope": {
++      "import": {
++        "types": "./dist/esm/internal-request-response.d.ts",
++        "default": "./dist/esm/internal-request-response.js"
++      }
++    },
+     "./constants": {
+       "import": {
+         "types": "./dist/esm/constants.d.ts",

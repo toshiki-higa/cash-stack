@@ -88,6 +88,9 @@ const Home = () => {
 export const Route = createFileRoute("/")({
   ssr: false,
   loader: async ({ context }) =>
-    await context.queryClient.ensureQueryData(homeQueryOptions),
+    await context.queryClient.query({
+      ...homeQueryOptions,
+      staleTime: "static",
+    }),
   component: Home,
 });

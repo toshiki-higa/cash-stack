@@ -22,13 +22,13 @@ catalogMode: strict
 catalogs:
   app:
     "@hono/standard-validator": 0.4.1
-    "@solidjs/web": 2.0.0-rc.9
-    "@tanstack/solid-query": 6.0.0-rc.4
-    "@tanstack/solid-router": 2.0.0-rc.8
-    "@tanstack/solid-router-ssr-query": 2.0.0-rc.6
-    "@tanstack/solid-start": 2.0.0-rc.8
+    "@solidjs/web": 2.0.1
+    "@tanstack/solid-query": 6.0.0-rc.6
+    "@tanstack/solid-router": 2.0.0-rc.11
+    "@tanstack/solid-router-ssr-query": 2.0.0-rc.9
+    "@tanstack/solid-start": 2.0.0-rc.11
     hono: 5.0.0-rc.1
-    solid-js: 2.0.0-rc.9
+    solid-js: 2.0.1
     valibot: 1.5.0
   infra:
     "@effect/platform-node": 4.0.0-rc.117
@@ -48,11 +48,11 @@ catalogs:
     "@cloudflare/vitest-pool-workers": 0.22.0
   tooling:
     "@dotenvx/dotenvx": 2.30.0
-    "@solidjs/vite-plugin": 3.0.0-next.44
-    "@tailwindcss/vite": 4.3.3
-    "@tanstack/solid-router-devtools": 2.0.0-rc.6
+    "@solidjs/vite-plugin": 3.0.1
+    "@tailwindcss/vite": 4.3.5
+    "@tanstack/solid-router-devtools": 2.0.0-rc.9
     portless: 0.15.6
-    tailwindcss: 4.3.3
+    tailwindcss: 4.3.5
     typescript: 7.0.2
     vite: 8.3.0
     vite-bundle-visualizer: 1.2.1
@@ -65,7 +65,7 @@ catalogs:
 packages: []
 
 overrides:
-  "@tanstack/query-core": 5.101.4
+  "@tanstack/query-core": 5.107.1
   vite: npm:@voidzero-dev/vite-plus-core@0.3.3
   vite-plugin-solid: 3.0.0-next.27
   vitest: 4.1.11
@@ -77,6 +77,10 @@ packageExtensions:
 
 peerDependencyRules:
   allowedVersions:
-    solid-js: 2.0.0-rc.9 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
+    solid-js: 2.0.1 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
     typescript: 7.0.2 # ESLint plugins work with the configured TypeScript prerelease
     vite: "*" # Vite+ core exposes Vite 8 under its own package version
+
+patchedDependencies:
+  # Restore the export Solid Start RC.11 imports: https://github.com/TanStack/router/issues/8964
+  "@tanstack/start-server-core@1.169.45": patches/@tanstack__start-server-core@1.169.45.patch
