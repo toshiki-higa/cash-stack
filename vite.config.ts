@@ -6,7 +6,9 @@ import core from "ultracite/oxlint/core";
 import shadcn from "ultracite/oxlint/shadcn";
 import tanstack from "ultracite/oxlint/tanstack";
 import vitest from "ultracite/oxlint/vitest";
-import { defineConfig, lazyPlugins } from "vite-plus";
+import { defineConfig, lazyPlugins, runnerImport } from "vite-plus";
+
+import type * as alchemy from "./alchemy.run.ts";
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
@@ -50,6 +52,47 @@ export default defineConfig({
     rolldownOptions: {
       external: ["cloudflare:workers"],
     },
+  },
+  test: {
+    projects: [
+      {
+        test: {
+          name: "node",
+          environment: "node",
+          include: ["src/**/*.test.ts", "server/**/*.test.ts"],
+          exclude: ["**/*.cf.test.ts"],
+        },
+      },
+      {
+        plugins: [
+          lazyPlugins(async () => {
+            const { cloudflareTest } =
+              await import("@cloudflare/vitest-plugin");
+
+            // Keep the Alchemy stack out of the Vite config bundle.
+            const {
+              module: { cloudflareConfig },
+            } = await runnerImport<typeof alchemy>("./alchemy.run.ts");
+
+            return [
+              cloudflareTest({
+                miniflare: {
+                  compatibilityDate: cloudflareConfig.compatibilityDate,
+                  compatibilityFlags: cloudflareConfig.compatibilityFlags,
+                  bindings: { HELLO: "configured-in-test" },
+                },
+              }),
+            ];
+          }),
+        ],
+        test: {
+          name: "cloudflare",
+          include: ["server/**/*.cf.test.ts"],
+        },
+      },
+    ],
+    reporters: ["agent"],
+    silent: "passed-only",
   },
   lint: {
     extends: [core, vitest, tanstack, antiSlop, shadcn],

@@ -3,7 +3,11 @@ import * as Alchemy from "alchemy";
 import * as Config from "effect/Config";
 import * as Effect from "effect/Effect";
 
-import { cloudflareConfig } from "./cloudflare.config.ts";
+export const cloudflareConfig = {
+  workerName: "tanstack-cloudflare-starter",
+  compatibilityDate: "2026-08-04",
+  compatibilityFlags: ["nodejs_compat"],
+};
 
 export class Website extends Cloudflare.Website.Vite<Website>()(
   "Website",
