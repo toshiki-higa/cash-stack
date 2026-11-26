@@ -34,6 +34,7 @@
     "@dotenvx/dotenvx": "catalog:tooling",
     "@effect/platform-node": "catalog:infra",
     "@ls-lint/ls-lint": "catalog:lint",
+    "@mizchi/actrun": "catalog:tooling",
     "@shadcn/lint": "catalog:lint",
     "@solidjs/vite-plugin": "catalog:tooling",
     "@tailwindcss/vite": "catalog:tooling",

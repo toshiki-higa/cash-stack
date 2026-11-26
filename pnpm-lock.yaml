@@ -88,6 +88,9 @@ catalogs:
     '@dotenvx/dotenvx':
       specifier: 2.38.2
       version: 2.38.2
+    '@mizchi/actrun':
+      specifier: 0.32.0
+      version: 0.32.0
     '@solidjs/vite-plugin':
       specifier: 3.0.1
       version: 3.0.1
@@ -179,6 +182,9 @@ importers:
       '@ls-lint/ls-lint':
         specifier: catalog:lint
         version: 2.3.2
+      '@mizchi/actrun':
+        specifier: catalog:tooling
+        version: 0.32.0
       '@shadcn/lint':
         specifier: catalog:lint
         version: 0.2.5(eslint@10.15.0(jiti@2.7.0)(supports-color@10.2.2))
@@ -1047,6 +1053,11 @@ packages:
     resolution: {integrity: sha512-8GPo2oRjpEEX/soVzWqb692mwrt9iKs3Z9xK7abSonyizmSVsdLwSQWS4OmqPIwwKdungwhNkzsmPwNFg9gSgg==}
     cpu: [x64, arm64, s390x, ppc64le]
     os: [darwin, linux, win32]
+    hasBin: true
+
+  '@mizchi/actrun@0.32.0':
+    resolution: {integrity: sha512-RrFy81H/XpXgHeIAeFVlxI5NryFk2V3QLpKTIlaV6SNcS/un8k/Vt/BE4k8QZafo8GrQe7kd1Wo/qqURomswBw==}
+    engines: {node: '>=18'}
     hasBin: true
 
   '@napi-rs/wasm-runtime@1.2.4':
@@ -4767,6 +4778,8 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@ls-lint/ls-lint@2.3.2': {}
+
+  '@mizchi/actrun@0.32.0': {}
 
   '@napi-rs/wasm-runtime@1.2.4(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)':
     dependencies:

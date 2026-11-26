@@ -4,10 +4,9 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     multiverse.url = "github:fzakaria/nixpkgs-multiverse";
-    actrun.url = "github:mizchi/actrun/v0.30.1";
   };
 
-  outputs = { actrun, multiverse, nixpkgs, ... }:
+  outputs = { multiverse, nixpkgs, ... }:
     let
       systems = [
         "aarch64-darwin"
@@ -25,7 +24,6 @@
         {
           default = pkgs.mkShell {
             packages = [
-              actrun.packages.${system}.default
               pkgs-multiverse.nodejs_26."26.13.1"
               pkgs-multiverse.pnpm_12."12.9.0"
             ];
