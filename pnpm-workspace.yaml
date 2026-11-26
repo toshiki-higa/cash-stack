@@ -23,32 +23,32 @@ catalogMode: strict
 catalogs:
   app:
     "@hono/standard-validator": 0.4.1
-    "@solidjs/web": 2.0.1
+    "@solidjs/web": 2.0.3
     "@tanstack/solid-query": 6.0.0-rc.6
     "@tanstack/solid-router": 2.0.0-rc.11
     "@tanstack/solid-router-ssr-query": 2.0.0-rc.9
     "@tanstack/solid-start": 2.0.0-rc.11
     hono: 5.0.0-rc.1
-    solid-js: 2.0.1
+    solid-js: 2.0.3
     valibot: 1.5.0
   infra:
     "@alchemy.run/cloudflare": 2.0.0-beta.87
-    "@effect/platform-node": 4.1.4
+    "@effect/platform-node": 4.1.5
     alchemy: 2.0.0-beta.87
-    effect: 4.1.4
+    effect: 4.1.5
   lint:
     "@ls-lint/ls-lint": 2.3.2
     "@shadcn/lint": 0.2.5
-    "@tanstack/eslint-plugin-query": 5.108.0
+    "@tanstack/eslint-plugin-query": 5.108.4
     "@tanstack/eslint-plugin-router": 1.162.0
-    eslint-plugin-solid: 0.20.0
-    fallow: 3.43.2
+    eslint-plugin-solid: 0.20.1
+    fallow: 3.47.0
     oxfmt: 0.79.0
     oxlint: 1.94.0
-    secretlint: 14.0.1
-    ultracite: 8.3.0
+    secretlint: 14.1.0
+    ultracite: 8.3.1
   testing:
-    "@cloudflare/vitest-plugin": 1.8.5
+    "@cloudflare/vitest-plugin": 1.9.0
     vitest: 5.1.1
   tooling:
     "@dotenvx/dotenvx": 2.38.2
@@ -62,7 +62,7 @@ catalogs:
     vite-bundle-visualizer: 1.2.1
     vite-plus: &vite-plus 1.7.0
   types:
-    "@cloudflare/workers-types": 5.20261119.1
+    "@cloudflare/workers-types": 5.20261123.1
     "@types/node": 26.6.6
 
 packages: []
@@ -78,7 +78,7 @@ packageExtensions:
 
 peerDependencyRules:
   allowedVersions:
-    solid-js: 2.0.1 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
+    solid-js: 2.0.3 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
     typescript: 7.0.2 # ESLint plugins work with the configured TypeScript prerelease
 
 patchedDependencies:

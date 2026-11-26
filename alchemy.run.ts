@@ -5,7 +5,7 @@ import * as Effect from "effect/Effect";
 
 export const cloudflareConfig = {
   workerName: "tanstack-cloudflare-starter",
-  compatibilityDate: "2026-08-04",
+  compatibilityDate: "2026-10-26",
   compatibilityFlags: ["nodejs_compat"],
 };
 

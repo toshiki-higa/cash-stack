@@ -26,8 +26,8 @@
           default = pkgs.mkShell {
             packages = [
               actrun.packages.${system}.default
-              pkgs-multiverse.nodejs_26."26.8.1"
-              pkgs-multiverse.pnpm_12."12.3.4"
+              pkgs-multiverse.nodejs_26."26.13.1"
+              pkgs-multiverse.pnpm_12."12.9.0"
             ];
             shellHook = ''
               # Resolve project-local bins/modules for pnpm's global virtual store.
@@ -42,8 +42,8 @@
           };
           ci = pkgs.mkShell {
             packages = [
-              pkgs-multiverse.nodejs_26."26.8.1"
-              pkgs-multiverse.pnpm_12."12.3.4"
+              pkgs-multiverse.nodejs_26."26.13.1"
+              pkgs-multiverse.pnpm_12."12.9.0"
               pkgs.rclone
             ];
           };
