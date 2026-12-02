@@ -23,13 +23,13 @@ catalogMode: strict
 catalogs:
   app:
     "@hono/standard-validator": 0.4.1
-    "@solidjs/web": 2.0.3
+    "@solidjs/web": 2.0.4
     "@tanstack/solid-query": 6.0.0-rc.6
     "@tanstack/solid-router": 2.0.0-rc.12
     "@tanstack/solid-router-ssr-query": 2.0.0-rc.9
     "@tanstack/solid-start": 2.0.0-rc.12
     hono: 5.0.0-rc.1
-    solid-js: 2.0.3
+    solid-js: 2.0.4
     valibot: 1.5.0
   infra:
     "@alchemy.run/cloudflare": 2.0.0-beta.87
@@ -42,14 +42,12 @@ catalogs:
     "@tanstack/eslint-plugin-query": 5.108.4
     "@tanstack/eslint-plugin-router": 1.162.0
     eslint-plugin-solid: 0.20.1
-    fallow: 3.48.0
-    oxfmt: 0.79.0
-    oxlint: 1.94.0
+    fallow: 3.52.0
     secretlint: 14.1.0
     ultracite: 8.3.1
   testing:
-    "@cloudflare/vitest-plugin": 1.9.2
-    vitest: 5.1.1
+    "@cloudflare/vitest-plugin": 1.10.2
+    vitest: 5.1.2
   tooling:
     "@dotenvx/dotenvx": 2.38.2
     "@mizchi/actrun": 0.32.0
@@ -63,13 +61,15 @@ catalogs:
     vite-bundle-visualizer: 1.2.1
     vite-plus: &vite-plus 1.8.0
   types:
-    "@cloudflare/workers-types": 5.20261123.1
-    "@types/node": 26.6.6
+    "@cloudflare/workers-types": 5.20261129.1
+    "@types/node": 26.6.11
 
 packages: []
 
 overrides:
   "@tanstack/query-core": 5.107.1
+  "eslint>cross-spawn": 7.1.2 # GHSA-ghv9-86vm-4v8m
+  "miniflare>ws": 8.23.1 # GHSA-37g9-w4hg-h9qr
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
 
 packageExtensions:
@@ -79,7 +79,7 @@ packageExtensions:
 
 peerDependencyRules:
   allowedVersions:
-    solid-js: 2.0.3 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
+    solid-js: 2.0.4 # Solid ecosystem dependencies retain stale Solid 1 peer ranges
     typescript: 7.0.2 # ESLint plugins work with the configured TypeScript prerelease
 
 patchedDependencies:

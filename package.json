@@ -46,8 +46,6 @@
     "effect": "catalog:infra",
     "eslint-plugin-solid": "catalog:lint",
     "fallow": "catalog:lint",
-    "oxfmt": "catalog:lint",
-    "oxlint": "catalog:lint",
     "portless": "catalog:tooling",
     "secretlint": "catalog:lint",
     "tailwindcss": "catalog:tooling",
