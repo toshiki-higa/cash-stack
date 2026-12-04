@@ -9,7 +9,6 @@ allowBuilds: # Permit only required native/runtime builds
 trustPolicy: no-downgrade
 trustPolicyExclude:
   - semver@6.3.1 # Transitive dependency of Babel used by the Solid tooling
-  - tsrs@7.1.0-beta.tsrs4 # Vite+ 1.8.0; staged bootstrap ranks above OIDC: https://github.com/oxc-project/tsrs/issues/945
 
 minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
@@ -33,9 +32,9 @@ catalogs:
     valibot: 1.5.0
   infra:
     "@alchemy.run/cloudflare": 2.0.0-beta.87
-    "@effect/platform-node": 4.1.5
+    "@effect/platform-node": 4.2.0
     alchemy: 2.0.0-beta.87
-    effect: 4.1.5
+    effect: 4.2.0
   lint:
     "@ls-lint/ls-lint": 2.3.2
     "@shadcn/lint": 0.2.5
@@ -44,7 +43,7 @@ catalogs:
     eslint-plugin-solid: 0.20.1
     fallow: 3.52.0
     secretlint: 14.1.0
-    ultracite: 8.3.1
+    ultracite: 8.3.2
   testing:
     "@cloudflare/vitest-plugin": 1.10.2
     vitest: 5.1.2
@@ -54,14 +53,14 @@ catalogs:
     "@solidjs/vite-plugin": 3.0.1
     "@tailwindcss/vite": 4.3.5
     "@tanstack/solid-router-devtools": 2.0.0-rc.9
-    portless: 0.18.1
+    portless: 0.19.0
     tailwindcss: 4.3.5
     typescript: 7.0.2
-    vite: 8.3.8
+    vite: 8.4.0
     vite-bundle-visualizer: 1.2.1
-    vite-plus: &vite-plus 1.8.0
+    vite-plus: &vite-plus 1.9.0
   types:
-    "@cloudflare/workers-types": 5.20261129.1
+    "@cloudflare/workers-types": 5.20261201.1
     "@types/node": 26.6.11
 
 packages: []
@@ -70,7 +69,7 @@ overrides:
   "@tanstack/query-core": 5.107.1
   "eslint>cross-spawn": 7.1.2 # GHSA-ghv9-86vm-4v8m
   "miniflare>ws": 8.23.1 # GHSA-37g9-w4hg-h9qr
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
 
 packageExtensions:
   "@voidzero-dev/vite-plus-core@*":
